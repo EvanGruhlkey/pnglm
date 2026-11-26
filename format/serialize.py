@@ -54,13 +54,13 @@ def save_model(model, path):
 
     print(f"file saved to: {path}")
 
-    def load_model(path):
+def load_model(path):
         with open(path, "rb") as f:
             if f.read(8) != MAGIC:
                 raise ValueError("invalid file")
 
             # metadata length
-            header_length = struct.uncpack("<Q", f.read(8))[0]
+            header_length = struct.unpack("<Q", f.read(8))[0]
 
             # metadata
             metadata = json.loads(f.read(header_length).decode("utf-8"))

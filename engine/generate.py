@@ -25,4 +25,4 @@ def generate(prompt, model, tokenizer, max_tokens=30):
             if input_ids.shape[1] >= model.config.n_positions:
                 break
             
-    return tokenizer.decode(input_ids[0], skip_special_tokens=True)
+    return tokenizer.decode(input_ids[0], skip_special_tokens=True).rstrip()
